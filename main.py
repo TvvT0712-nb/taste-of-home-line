@@ -25,11 +25,16 @@ HOME_WORDS = ("mother", "father", "grandmother", "grandma", "grandfather",
 TRICK_WORDS = ("trick", "secret", "because", "so ", "always", "never")
 
 
+SENSORY_WORDS = ("smell", "tastes", "taste", "burnt", "sweet", "oranges",
+                 "garlic", "honey", "jam", "pickles", "soup")
+
+
 def score(line):
     low = line.lower()
     points = 0
     points += 3 * sum(w in low for w in HOME_WORDS)
     points += 2 * sum(w in low for w in TRICK_WORDS)
+    points += 2 * sum(w in low for w in SENSORY_WORDS)
     points += 4 if "trick" in low else 0
     points += 2 if any(ch.isdigit() for ch in line) else 0
     words = len(line.split())
